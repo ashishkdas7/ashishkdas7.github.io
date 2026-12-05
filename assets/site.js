@@ -1,5 +1,8 @@
-// Fade sections in as they scroll into view; everything stays visible without JS or with reduced motion.
+// v4: sections are visible by default in CSS. This script only adds a
+// subtle entrance class and the .js hook — nothing is hidden if it fails,
+// if IntersectionObserver is missing, or if reduced motion is preferred.
 (function () {
+  document.documentElement.classList.add('js');
   var els = document.querySelectorAll('.reveal');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) {
